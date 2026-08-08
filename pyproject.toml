@@ -1,0 +1,24 @@
+[project]
+name = "nocodb-mcp-connector"
+version = "0.1.0"
+description = "MCP server exposing NocoDB bases/tables/records as tools for Claude"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp[cli]>=2.0.0",
+    "httpx>=0.28.1",
+    "starlette>=1.0",
+    "uvicorn>=0.34",
+    "python-dotenv>=1.0.0",
+]
+
+[project.scripts]
+nocodb-mcp-connector = "nocodb_mcp_connector.stdio:main"
+nocodb-mcp-connector-http = "nocodb_mcp_connector.http:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: nocodb-mcp-connector
+    runtime: python
+    plan: free
+    buildCommand: pip install -e .
+    startCommand: nocodb-mcp-connector-http
+    healthCheckPath: /health
+    envVars:
+      - key: NOCODB_BASE_URL
+        sync: false
+      - key: NOCODB_API_TOKEN
+        sync: false
+      - key: MCP_AUTH_TOKEN
+        sync: false
